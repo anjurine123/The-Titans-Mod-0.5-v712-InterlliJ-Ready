@@ -1,0 +1,94 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package net.minecraft.theTitans.client.render.items;
+
+import net.minecraft.theTitans.TheTitans;
+import net.minecraft.entity.Entity;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.opengl.GL11;
+import net.minecraft.item.ItemStack;
+import net.minecraft.theTitans.client.models.ModelTitanSpawnEgg;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.IItemRenderer;
+
+public class RenderWitherzillaSpawnEgg implements IItemRenderer
+{
+    private static final ResourceLocation eggTextures;
+    ModelTitanSpawnEgg eggmodel;
+    
+    public RenderWitherzillaSpawnEgg() {
+        this.eggmodel = new ModelTitanSpawnEgg();
+    }
+    
+    public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
+        switch (type) {
+            case EQUIPPED: {
+                GL11.glPushMatrix();
+                GL11.glScalef(4.0f, 4.0f, 4.0f);
+                Minecraft.getMinecraft().renderEngine.bindTexture(RenderWitherzillaSpawnEgg.eggTextures);
+                GL11.glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
+                GL11.glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
+                GL11.glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+                GL11.glTranslatef(0.0f, -0.2f, 0.1f);
+                this.eggmodel.render(0, (Entity)data[1], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0625f);
+                GL11.glPopMatrix();
+                break;
+            }
+            case EQUIPPED_FIRST_PERSON: {
+                GL11.glPushMatrix();
+                GL11.glScalef(4.0f, 4.0f, 4.0f);
+                Minecraft.getMinecraft().renderEngine.bindTexture(RenderWitherzillaSpawnEgg.eggTextures);
+                GL11.glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
+                GL11.glRotatef(125.0f, 0.0f, 1.0f, 0.0f);
+                GL11.glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+                GL11.glTranslatef(-0.225f, 0.0f, 0.25f);
+                this.eggmodel.render(0, (Entity)data[1], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0625f);
+                GL11.glPopMatrix();
+                break;
+            }
+            case ENTITY: {
+                GL11.glPushMatrix();
+                GL11.glScalef(6.0f, 6.0f, 6.0f);
+                Minecraft.getMinecraft().renderEngine.bindTexture(RenderWitherzillaSpawnEgg.eggTextures);
+                GL11.glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
+                GL11.glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
+                GL11.glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+                GL11.glTranslatef(0.02f, -0.2f, 0.02f);
+                this.eggmodel.render(0, (Entity)data[1], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0625f);
+                GL11.glPopMatrix();
+                break;
+            }
+            case INVENTORY: {
+                GL11.glPushMatrix();
+                GL11.glScalef(3.0f, 3.0f, 3.0f);
+                Minecraft.getMinecraft().renderEngine.bindTexture(RenderWitherzillaSpawnEgg.eggTextures);
+                GL11.glRotatef(180.0f, 1.0f, 0.0f, 0.0f);
+                this.eggmodel.render(0.0625f, 0);
+                GL11.glPopMatrix();
+                break;
+            }
+        }
+    }
+    
+    public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
+        return true;
+    }
+    
+    public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
+        switch (type) {
+            case ENTITY:
+            case INVENTORY: {
+                return true;
+            }
+            default: {
+                return false;
+            }
+        }
+    }
+    
+    static {
+        eggTextures = new ResourceLocation(TheTitans.getTextures("textures/entities", "eggs/witherzilla_egg.png"));
+    }
+}
