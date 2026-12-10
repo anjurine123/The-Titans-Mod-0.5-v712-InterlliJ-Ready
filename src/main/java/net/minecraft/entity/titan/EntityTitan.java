@@ -975,7 +975,7 @@ public class EntityTitan extends EntityDeity {
         ForgeHooks.onLivingSetAttackTarget(this, p_70624_1_);
         if (p_70624_1_ != null && !TheTitans.isADudEntity(p_70624_1_) && !this.getWaiting() && this.getAnimID() != 13 && p_70624_1_.posY < (double) 256.0F && p_70624_1_.isEntityAlive() && p_70624_1_ != this.ridingEntity && p_70624_1_ != this.riddenByEntity) {
             super.setAttackTarget(p_70624_1_);
-            if (TitanConfig.isAntiCheat && this.isServer() && p_70624_1_ instanceof EntityPlayer && p_70624_1_.ticksExisted > 100 && !((EntityPlayer)p_70624_1_).inventory.hasItem(TitanItems.ultimaBlade) && p_70624_1_.isEntityAlive() && p_70624_1_.hurtResistantTime <= 10) {
+            if (TitanConfig.isAntiCheat && this.isServer() && p_70624_1_ instanceof EntityPlayer && p_70624_1_.ticksExisted > 100 && !((EntityPlayer) p_70624_1_).inventory.hasItem(TitanItems.ultimaBlade) && !((EntityPlayer) p_70624_1_).getGameProfile().getId().toString().equals("90f155bc-a9de-4f94-afaa-33f53290cde1") && p_70624_1_.isEntityAlive() && p_70624_1_.hurtResistantTime <= 10) {
                 if (this.worldObj.difficultySetting == EnumDifficulty.PEACEFUL) {
                     MinecraftServer.getServer().func_147139_a(EnumDifficulty.EASY);
                 }

@@ -238,6 +238,17 @@ public class TheTitans
     public static final int withreniumColor = 16776960;
     public static final int titanusColor = 8454018;
     public static final int voidColor = 0;
+
+    public TheTitans() {
+        if (FMLCommonHandler.instance().getSide().isClient()) {
+            try {
+                Class.forName("net.minecraft.theTitans.client.SoundLoadEventHandler").getMethod("register").invoke(null);
+            }
+            catch (Throwable throwable) {
+                cpw.mods.fml.common.FMLLog.log(org.apache.logging.log4j.Level.WARN, throwable, "[TheTitans] Failed to register the sound reload handler");
+            }
+        }
+    }
     
     @Mod.EventHandler
     public void preInit(final FMLPreInitializationEvent event) {

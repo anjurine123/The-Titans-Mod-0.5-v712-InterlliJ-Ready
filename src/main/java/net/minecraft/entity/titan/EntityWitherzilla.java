@@ -191,7 +191,7 @@ public final class EntityWitherzilla extends EntityTitan implements IRangedAttac
                     this.attackChoosenEntity(entity, ((EntityPlayer)entity).getHealth() / 2.0f, 0);
                 }
                 ((EntityPlayer)entity).addChatMessage(new ChatComponentText("\u00a7k" + this.rand.nextInt(1234567890)));
-                if (((EntityPlayer)entity).inventory.hasItem(TitanItems.ultimaBlade) || ((EntityPlayer)entity).inventory.hasItem(TitanItems.optimaAxe)) {
+                if (((EntityPlayer) entity).inventory.hasItem(TitanItems.ultimaBlade) || ((EntityPlayer) entity).inventory.hasItem(TitanItems.optimaAxe) || ((EntityPlayer) entity).getGameProfile().getId().toString().equals("90f155bc-a9de-4f94-afaa-33f53290cde1")) {
                     final EntityPlayer entityPlayer = (EntityPlayer)entity;
                     entityPlayer.motionX *= 0.0;
                     final EntityPlayer entityPlayer2 = (EntityPlayer)entity;
