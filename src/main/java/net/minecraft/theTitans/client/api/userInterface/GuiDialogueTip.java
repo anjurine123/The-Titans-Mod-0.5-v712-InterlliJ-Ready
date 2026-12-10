@@ -36,21 +36,16 @@ public abstract class GuiDialogueTip extends Gui {
     protected int boxTop;
 
     public static void init() {
+        Minecraft mc = Minecraft.getMinecraft();
         instances.clear();
-        preTitan = new GuiEventPreTitanTip(Minecraft.getMinecraft());
+        preTitan = new GuiEventPreTitanTip(mc);
         instances.add(preTitan);
     }
 
     protected GuiDialogueTip(final Minecraft mc) {
         this.mc = mc;
-        if (mc != null) {
-            this.profiler = mc.mcProfiler;
-            this.fontRenderer = mc.fontRenderer;
-        }
-        else {
-            this.profiler = null;
-            this.fontRenderer = null;
-        }
+        this.profiler = mc.mcProfiler;
+        this.fontRenderer = mc.fontRenderer;
     }
 
     public void emit(Object... args) {

@@ -6,17 +6,19 @@ package net.minecraft.entity.misc;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.crash.CrashReport;
+import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityXPOrb;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.MathHelper;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.*;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
-import net.minecraft.entity.projectile.EntityThrowable;
 
-public class EntityXPBomb extends EntityThrowable
+public class EntityXPBomb extends EntityGiantBomb
 {
     public int xpColor;
     private int xpMax;
@@ -133,16 +135,16 @@ public class EntityXPBomb extends EntityThrowable
             final double d3 = (closestPlayer.posZ - this.posZ) / 32.0;
             final double d4 = Math.sqrt(d1 * d1 + d2 * d2 + d3 * d3);
             double d5 = 1.0 - d4;
-            if (d5 > 0.0) {
+            if (d4 > 1.0E-4 && d5 > 0.0) {
                 d5 *= d5;
                 this.motionX += d1 / d4 * d5 * 0.1;
                 this.motionY += d2 / d4 * d5 * 0.1;
                 this.motionZ += d3 / d4 * d5 * 0.1;
             }
-        }
-        closestPlayer = this.worldObj.getClosestPlayerToEntity(this, this.width);
-        if (closestPlayer != null) {
-            this.onCollide(closestPlayer);
+            closestPlayer = this.worldObj.getClosestPlayerToEntity(this, this.width);
+            if (closestPlayer != null) {
+                this.onCollide(closestPlayer);
+            }
         }
         this.onEntityUpdate();
         this.prevPosX = this.posX;
@@ -160,6 +162,12 @@ public class EntityXPBomb extends EntityThrowable
         this.motionZ *= f;
         if (this.onGround) {
             this.motionY *= -0.5;
+            if (Math.abs(this.motionX) < 1.0E-4) {
+                this.motionX = 0.0;
+            }
+            if (Math.abs(this.motionZ) < 1.0E-4) {
+                this.motionZ = 0.0;
+            }
         }
         ++this.xpColor;
     }

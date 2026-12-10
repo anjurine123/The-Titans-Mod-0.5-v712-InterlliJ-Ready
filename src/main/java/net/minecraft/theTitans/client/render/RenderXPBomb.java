@@ -19,11 +19,11 @@ import net.minecraft.client.renderer.entity.Render;
 public class RenderXPBomb extends Render
 {
     private static final ResourceLocation experienceOrbTextures;
-    
+
     public RenderXPBomb() {
         this.shadowSize = 4.0f;
     }
-    
+
     public void doRender(final EntityXPBomb p_76986_1_, final double p_76986_2_, final double p_76986_4_, final double p_76986_6_, final float p_76986_8_, final float p_76986_9_) {
         GL11.glPushMatrix();
         GL11.glTranslatef((float)p_76986_2_, (float)p_76986_4_, (float)p_76986_6_);
@@ -31,8 +31,8 @@ public class RenderXPBomb extends Render
         final int i = 10;
         final float f2 = (i % 4 * 16) / 64.0f;
         final float f3 = (i % 4 * 16 + 16) / 64.0f;
-        final float f4 = ((float) i / 4 * 16) / 64.0f;
-        final float f5 = ((float) i / 4 * 16 + 16) / 64.0f;
+        final float f4 = (i / 4 * 16) / 64.0f;
+        final float f5 = (i / 4 * 16 + 16) / 64.0f;
         final float f6 = 1.0f;
         final float f7 = 0.5f;
         final float f8 = 0.125f;

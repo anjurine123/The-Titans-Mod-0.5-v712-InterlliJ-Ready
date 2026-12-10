@@ -6,22 +6,25 @@ package net.minecraft.entity.misc;
 
 import java.util.List;
 import java.util.Iterator;
-import net.minecraft.util.MathHelper;
+
+import net.minecraft.block.material.Material;
+import net.minecraft.crash.CrashReport;
+import net.minecraft.crash.CrashReportCategory;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.*;
 import net.minecraft.block.Block;
 import net.minecraft.theTitans.init.TitanItems;
 import java.util.ArrayList;
 import net.minecraft.item.Item;
 import net.mrbt0907.utils.Maths;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.entity.projectile.EntityThrowable;
 
-public class EntityItemBomb extends EntityThrowable
+public class EntityItemBomb extends EntityGiantBomb
 {
     private boolean startSpewing;
     private int xpTicks;
@@ -107,7 +110,13 @@ public class EntityItemBomb extends EntityThrowable
     public boolean canBeCollidedWith() {
         return true;
     }
-    
+
+    public void applyEntityCollision(Entity p_70108_1_) {
+    }
+
+    public void onCollideWithPlayer(EntityPlayer p_70100_1_) {
+    }
+
     public boolean attackEntityFrom(final DamageSource source, final float amount) {
         if (this.isEntityInvulnerable()) {
             return false;
@@ -201,6 +210,12 @@ public class EntityItemBomb extends EntityThrowable
         this.motionZ *= f;
         if (this.onGround) {
             this.motionY *= -0.5;
+            if (Math.abs(this.motionX) < 1.0E-4) {
+                this.motionX = 0.0;
+            }
+            if (Math.abs(this.motionZ) < 1.0E-4) {
+                this.motionZ = 0.0;
+            }
         }
         if (this.getEntityItem() == null) {
             this.setEntityItemStack(new ItemStack(Blocks.bedrock));
